@@ -1,0 +1,6 @@
+import { Link } from 'react-router'
+import { photo } from '../data/products'
+
+export default function AboutPage() {
+  return <main className="inner-page about-page"><span className="eyebrow">A LITTLE NOTE FROM OUR KITCHEN</span><h1>Good things take<br /><em>a little heart.</em></h1><div className="about-feature"><img src={photo('photo-1555507036-ab1f4038808a', 1100)} alt="Fresh pastries from the Shaytee kitchen" /><div><span className="eyebrow">OUR STORY</span><h2>A small kitchen<br />with a <em>big soft spot.</em></h2><p>Shaytee’s Treats started with a love for making people feel celebrated. A birthday cake, a box of cupcakes after a long week, a surprise for someone you love: the small gestures are often the ones that stay with us.</p><p>Today, we bake in small batches in Lagos, bringing that same care to every order. We believe dessert should be beautiful, generous, and made to be shared.</p><Link className="outline-button" to="/contact">COME SAY HELLO ↗</Link></div></div><div className="about-values"><div><span>01</span><h3>Made by hand</h3><p>Thoughtful details and fresh batches from our kitchen.</p></div><div><span>02</span><h3>Made to share</h3><p>Good things taste even better around the people you love.</p></div><div><span>03</span><h3>Made for your moment</h3><p>Tell us what you’re celebrating. We’ll bring the sweetness.</p></div></div></main>
+}
