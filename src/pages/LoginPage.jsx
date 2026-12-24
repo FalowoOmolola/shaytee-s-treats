@@ -13,7 +13,8 @@ export default function LoginPage({ adminOnly = false }) {
     setIsSubmitting(true)
     const form = new FormData(event.currentTarget)
     try {
-      const user = await login(form.get('email'), form.get('password'))
+      const email = String(form.get('email') || '').trim().toLowerCase()
+      const user = await login(email, form.get('password'))
       if (adminOnly && user.role !== 'admin') {
         await logout()
         setNotice(user.roleCheckError
@@ -23,7 +24,15 @@ export default function LoginPage({ adminOnly = false }) {
       }
       navigate(user.role === 'admin' ? '/admin' : '/home')
     } catch (error) {
-      setNotice(error.message)
+      const messages = {
+        'auth/invalid-email': 'That email address does not look right. Check it and try again.',
+        'auth/user-not-found': 'We could not find an account with that email. Check the address or create an account first.',
+        'auth/invalid-credential': 'The email or password is incorrect. If you are new to Shaytee’s, create an account first.',
+        'auth/wrong-password': 'The password is incorrect. Try again or reset your password.',
+        'auth/too-many-requests': 'There have been too many attempts. Please wait a little and try again.',
+        'auth/network-request-failed': 'Could not connect right now. Check your internet connection and try again.',
+      }
+      setNotice(messages[error.code] || 'We could not sign you in. Check your email and password, then try again.')
     } finally {
       setIsSubmitting(false)
     }
